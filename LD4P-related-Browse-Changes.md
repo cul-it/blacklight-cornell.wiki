@@ -49,7 +49,7 @@ app/views/browse/info.html.erb (updated)
 
 ### Process Flow
 
-The author and subject info browse pages work similarly though they have some individual components. The Ajax calls are different, so that's why they use different javascript files. They also have different templates because somne of the information displayed is different. They do share some partials, such as the _referenc_info.html.erb template. Note that the author info page is accessible either through the knowledge or the "author info" button that appears in the author browse results. The subject info page is only accessible from the subject browse results page.
+The author and subject info browse pages work similarly though they have some individual components. The Ajax calls are different, so that's why they use different javascript files. They also have different templates because somne of the information displayed is different. They do share some partials, such as the _reference_info.html.erb template. Note that the author info page is accessible either through the knowledge or the "author info" button that appears in the author browse results. The subject info page is only accessible from the subject browse results page.
 
 When the user clicks on the info button, the BrowseController uses either the author or subject label to get the Library of Congress URI for that author or subject. When the browse template gets rendered, the last portion of that URI, which is the local name, is stored as the value in a hidden field. The javascript uses that local name to do an ajax call to Wikidata. This call involves a SPARQL query to get an image and brief description. In the case of authors, the SPARQL query also attempts to get some additional metadata about the author. 
 
