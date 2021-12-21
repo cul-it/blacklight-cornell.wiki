@@ -3,8 +3,11 @@
 ## PRs
 
 https://github.com/cul-it/blacklight-cornell/pull/1741
+
 https://github.com/cul-it/blacklight-cornell/pull/1733
+
 https://github.com/cul-it/blacklight-cornell/pull/1742
+
 https://github.com/cul-it/blacklight-cornell/pull/1745
 
 
@@ -15,9 +18,13 @@ This is the popup on the item view page that gets rendered when the "Author info
 ### Components
 
 app/assets/javascripts/pops.js (updated)
+
 app/assets/stylesheets/cornell/_knowledge-panel.scss (new)
+
 app/controllers/kpanel_controller.rb (new)
+
 app/views/catalog/_show_default.html.erb (updated)
+
 app/views/kpanel/panel.html.erb (new)
 
 ### Overview
@@ -28,17 +35,17 @@ User clicks the "Author info" button, triggering an ajax call to the KnowledgePa
 
 ### Components
 
-app/assets/javascripts/author_browse.js
-app/assets/javascripts/retrieve_lcsh.js
-app/assets/javascripts/subject_browse.js
+app/assets/javascripts/author_browse.js (new)
+app/assets/javascripts/retrieve_lcsh.js (new)
+app/assets/javascripts/subject_browse.js (new)
 app/assets/stylesheets/cornell/_browse-info.scss
-app/controllers/browse_controller.rb
-app/helpers/browse_helper.rb
-app/views/browse/_author_info.html.erb
-app/views/browse/_other_info.html.erb
-app/views/browse/_reference_info.html.erb
-app/views/browse/_subject_info.html.erb
-app/views/browse/info.html.erb
+app/controllers/browse_controller.rb (updated)
+app/helpers/browse_helper.rb (updated)
+app/views/browse/_author_info.html.erb (new)
+app/views/browse/_other_info.html.erb (new)
+app/views/browse/_reference_info.html.erb (new)
+app/views/browse/_subject_info.html.erb (new)
+app/views/browse/info.html.erb (updated)
 
 ### Process Flow
 
@@ -56,13 +63,13 @@ This is code that checks the excludeEntities.yml file to see if external data sh
 
 ### Components
 
-app/assets/javascripts/author_browse.js
-app/assets/javascripts/subject_browse.js
-app/controllers/handle_external_data_controller.rb
-app/helpers/external_data_helper.rb
-app/views/browse/_author_info.html.erb
-app/views/browse/_subject_info.html.erb
-public/excludeEntities.yml
+app/assets/javascripts/author_browse.js (new)
+app/assets/javascripts/subject_browse.js (new)
+app/controllers/handle_external_data_controller.rb (new)
+app/helpers/external_data_helper.rb (new)
+app/views/browse/_author_info.html.erb (new)
+app/views/browse/_subject_info.html.erb (new)
+public/excludeEntities.yml (new)
 
 ### Process Flow
 
@@ -74,4 +81,4 @@ Routes were added for the knowledge panel and data exclusion feature.
 
 ### Components
 
-config/routes.rb
+config/routes.rb (updated)
