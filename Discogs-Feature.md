@@ -6,20 +6,17 @@ The code that calls the Discogs API to retrieve an image and Discogs metadata to
 
 ## PRs
 
-https://github.com/cul-it/blacklight-cornell/pull/1381
-
+```https://github.com/cul-it/blacklight-cornell/pull/1381
 https://github.com/cul-it/blacklight-cornell/pull/1393
+```
 
 ### New Components
 
-app/assets/javascripts/catalog/discogs.js
-
+```app/assets/javascripts/catalog/discogs.js
 app/assets/stylesheets/cornell/_discogs.scss
-
 app/views/catalog/get_discogs.js.erb
-
 lib/blacklight_cornell/discogs.rb
-
+```
 ### Updated Components
 
 app/assets/stylesheets/cornell/cul-catalog.scss
