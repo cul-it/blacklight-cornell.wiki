@@ -10,27 +10,29 @@ https://github.com/cul-it/blacklight-cornell/pull/1381
 
 https://github.com/cul-it/blacklight-cornell/pull/1393
 
-### Components
+### New Components
 
-app/assets/javascripts/catalog/discogs.js (new)
+app/assets/javascripts/catalog/discogs.js
 
-app/assets/stylesheets/cornell/_discogs.scss (new)
+app/assets/stylesheets/cornell/_discogs.scss
 
-app/assets/stylesheets/cornell/cul-catalog.scss (updated)
+app/views/catalog/get_discogs.js.erb
 
-app/helpers/cornell_catalog_helper.rb (updated)
+lib/blacklight_cornell/discogs.rb
 
-app/views/catalog/_show_default.html.erb (updated)
+### Updated Components
 
-app/views/catalog/_show_metadata.html.erb (updated)
+app/assets/stylesheets/cornell/cul-catalog.scss
 
-app/views/catalog/get_discogs.js.erb (new)
+app/helpers/cornell_catalog_helper.rb
 
-app/views/catalog/show.html.erb (updated)
+app/views/catalog/_show_default.html.erb
 
-lib/blacklight_cornell/cornell_catalog.rb (updated)
+app/views/catalog/_show_metadata.html.erb
 
-lib/blacklight_cornell/discogs.rb (new)
+app/views/catalog/show.html.erb
+
+lib/blacklight_cornell/cornell_catalog.rb
  
 ### Process Flow
 
