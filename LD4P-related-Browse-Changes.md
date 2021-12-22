@@ -76,15 +76,15 @@ The Library Holdings section on the page is built within the BrowseController. I
 
 This is code that checks the excludeEntities.yml file to see if external data should be excluded for an author or subject. It can work at a macro level, meaning no external data at all is retreived for a given author or subject; or it can work at a micro level -- do not include a specific property for a given author or subject. The yml file contains detailed comments on how the file needs to be structured.
 
-### Components
+### NEW Components
 
-app/assets/javascripts/author_browse.js (new)
-app/assets/javascripts/subject_browse.js (new)
-app/controllers/handle_external_data_controller.rb (new)
-app/helpers/external_data_helper.rb (new)
-app/views/browse/_author_info.html.erb (new)
-app/views/browse/_subject_info.html.erb (new)
-public/excludeEntities.yml (new)
+app/assets/javascripts/author_browse.js
+app/assets/javascripts/subject_browse.js
+app/controllers/handle_external_data_controller.rb
+app/helpers/external_data_helper.rb
+app/views/browse/_author_info.html.erb
+app/views/browse/_subject_info.html.erb
+public/excludeEntities.yml
 
 ### Process Flow
 
