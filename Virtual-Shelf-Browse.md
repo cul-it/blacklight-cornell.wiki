@@ -5,57 +5,38 @@
 This feature is the scrollable call number-based listing of works in the Cornell library. It's displayed in two locations: the item view page, when applicable, and in an expanded form as an option on the call number browse page.
 
 ## PRs
-
+```
 https://github.com/cul-it/blacklight-cornell/pull/1229
-
 https://github.com/cul-it/blacklight-cornell/pull/1276
-
 https://github.com/cul-it/blacklight-cornell/pull/1279
-
 https://github.com/cul-it/blacklight-cornell/pull/1341
-
 https://github.com/cul-it/blacklight-cornell/pull/1346
-
 https://github.com/cul-it/blacklight-cornell/pull/1654
-
 https://github.com/cul-it/blacklight-cornell/pull/1735
-
+```
 ### New Components
-
+```
 app/assets/javascripts/virtual-browse.js
-
 app/assets/stylesheets/cornell/_virtual-browse.scss
-
 app/helpers/virtual_browse_helper.rb
-
 app/views/browse/_virtual_browse.html.erb
-
 app/views/catalog/build_carousel.js.erb
-
 app/views/catalog/next_callnumber.js.erb
-
 app/views/catalog/previous_callnumber.js.erb
-
 lib/blacklight_cornell/virtual_browse.rb
-
+```
 Note: there are a number of new png files in the app/assets/images/cornell/virtual-browse directory. These files get used in place of book cover images when those are not available.
 
 ### Updated Components
-
+```
 app/assets/stylesheets/cornell/cul-catalog.scss
-
 app/controllers/browse_controller.rb
-
 app/views/browse/_heading_callnumber.html.erb
-
 app/views/browse/index.html.erb
-
 app/views/catalog/_call_number_browse_links.html.erb
-
 config/routes.rb
-
 lib/blacklight_cornell/cornell_catalog.rb
-
+```
 ### Process Flow -- Item View Page
 
 When a user clicks a work in the search results, or gets to the item view page via another route, the CornellCatalog library class (in the show method) checks to see if the solr document includes the callnumber_display field. If it does, it calls the get_surrounding_docs method in the VirtualBrowse library class twice, passing the callnumber, a direction, the start value, and the number of rows to retrieve as arguments. The direction in the first call is "reverse" and 1 row gets returned. In other words, get_surrounding_docs will do a Solr query that gets the work with the previous call number to the work being displayed in the item view page. The next call to get_surrounding_docs has a "forward" direction and returns 2 rows: the first row is for the work being displayed in the item view page, while the second is for the work with the next call number. Again, get_surrounding_docs does a Solr query to pull in the information for these two works. (These are the initial 3 items that appear in the VSB.) Note: don't let the badly named global variables ("@previous_eight" and "@next_eight") in the CornellCatalog's show method confuse you. Originally, these calls returned 8 and 9 rows respectively, but for performance reasons it was changed to 1 and 2 (and I forgot to modify the variables).
@@ -70,6 +51,8 @@ The flow here is very similar to the item view page flow. Again, the get_surroun
 
 It's worth pointing out one more feature that the Expanded VSB has -- the libraries select element. The default behavior is to allow users to browse by call number across all libraries. The select element provides the user with a way to browse only works in a specific library, which is done by passing the selected library as a parameter in the url, like this: 
 
-```<option value="/browse?authq=MT599.B4 G37 1980&amp;browse_type=virtual&amp;order=forward&amp;start=0&amp;fq=location:&quot;Adelson+Library&quot;">Adelson Library</option>```
+```
+<option value="/browse?authq=MT599.B4 G37 1980&amp;browse_type=virtual&amp;order=forward&amp;start=0&amp;fq=location:&quot;Adelson+Library&quot;">Adelson Library</option>
+```
 
 The BrowseController passes the location to the get_surrounding_docs method where it is used in the Solr query.
