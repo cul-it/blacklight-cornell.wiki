@@ -38,7 +38,7 @@ Oops, almost forgot. The Discogs API requires a key/secret combination. These ar
 
 ```
 # Discogs integration
-DISCOGS_KEY=bXDsQzXjWPxUowNRUoxq
-DISCOGS_SECRET=yNSnBqrCDUYmwfMheZdtdCDuaUgQRJTn
+DISCOGS_KEY=EXAMPLE_KEY
+DISCOGS_SECRET=EXAMPLE_SECRET
 ```
 
