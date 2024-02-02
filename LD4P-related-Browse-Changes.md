@@ -1,82 +1,60 @@
 # LD4P-related Browse Changes
 
-## PRs
-```
-https://github.com/cul-it/blacklight-cornell/pull/1741
-https://github.com/cul-it/blacklight-cornell/pull/1733
-https://github.com/cul-it/blacklight-cornell/pull/1742
-https://github.com/cul-it/blacklight-cornell/pull/1745
-```
-## Knowledge Panel
+Author, Author-Title, and Subject browse pages may display supplemental data sourced from [LOC, [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) and [DBpedia](https://www.dbpedia.org/).
 
-This is the popup on the item view page that gets rendered when the "Author info" button gets clicked.
+Examples:
+* Author: [Dickens, Charles, 1812-1870.](https://catalog.library.cornell.edu/browse/info?authq=Dickens%2C+Charles%2C+1812-1870.&browse_type=Author&headingtype=Personal%20Name)
+* Subject: [Motion](https://catalog-int.library.cornell.edu/browse/info?authq=Motion&browse_type=Subject&headingtype=Topical%20Term)
+* Author-Title: [Vivaldi, Antonio, 1678-1741. | Sonatas, op. 5. No. 1](https://catalog.library.cornell.edu/browse/info?authq=Vivaldi%2C+Antonio%2C+1678-1741.+%7C+Sonatas%2C+op.+5.+No.+1&browse_type=Author-Title)
 
-### New Components
-```
-app/assets/stylesheets/cornell/_knowledge-panel.scss
-app/controllers/kpanel_controller.rb
-app/views/kpanel/panel.html.erb
-```
-### Updated Components
-```
-app/assets/javascripts/pops.js
-app/views/catalog/_show_default.html.erb
-```
-### Overview
+The code that implements this linked data display was adapted from work produced by the [Linked Data for Production (LD4P)](https://wiki.lyrasis.org/pages/viewpage.action?pageId=74515029) project.
 
-User clicks the "Author info" button, triggering an ajax call to the KnowledgePanelController. That controller uses the author label to do a Solr query against the browse index. The "heading" field is then used when the popup renders. There's another ajax call to get Library of Congress information and then a Wikidata call to see if there's an image or description available for this author. Clicking the "View full info" button on the popup takes the user to the author info browse page.
+## Overview
 
-## Author and Subject Info Browse Page
+To display Wikidata and DBpedia data on our author, subject, and author-title browse pages:
+1. Match the browse heading to a Library of Congress heading via the [id.loc.gov linked data suggest service](https://id.loc.gov/techcenter/searching.html)
+   * This is currently done via AJAX for Author-Title headings, and in the BrowseController for Author and Subject headings.
+2. Via AJAX, query the [Wikidata SPARQL endpoint](https://query.wikidata.org/) for a Wikidata entity with the previously fetched LOC heading
+3. For Author and Subject browse pages, additionally query via AJAX the [DBpedia SPARQL endpoint](https://dbpedia.org/sparql) for a DBpedia entity with the previously fetched Wikidata entity id and label.
+5. Unless the heading or property is included in the [linked data exclusion list](#data-exclusions), display any fetched properties with attribution links and image citations.
+4. For Author and Subject browse pages, additionally query via AJAX the [LC Name Authority File (LCNAF)](https://id.loc.gov/authorities/names.html) or [LC Subject Headings (LCSH)](https://id.loc.gov/authorities/subjects.html) for the LOC heading's LC Classification values. If found, display this value with a link to "Browse related items by call number".
 
-### New Components
-```
-app/assets/javascripts/author_browse.js
-app/assets/javascripts/retrieve_lcsh.js
-app/assets/javascripts/subject_browse.js
-app/assets/stylesheets/cornell/_browse-info.scss
-app/views/browse/_author_info.html.erb
-app/views/browse/_other_info.html.erb
-app/views/browse/_reference_info.html.erb
-app/views/browse/_subject_info.html.erb
-```
-### Updated Components
-```
-app/views/browse/info.html.erb
-app/helpers/browse_helper.rb
-app/controllers/browse_controller.rb
-```
-### Process Flow
+### Author-Title Headings
 
-The author and subject info browse pages work similarly though they have some individual components. The Ajax calls are different, so that's why they use different javascript files. They also have different templates because somne of the information displayed is different. They do share some partials, such as the _reference_info.html.erb template. Note that the author info page is accessible either through the knowledge or the "author info" button that appears in the author browse results. The subject info page is only accessible from the subject browse results page.
+For items in the catalog that are associated with one and only one author-title heading, we fetch and display info for that heading directly on the item record via AJAX.
 
-When the user clicks on the info button, the BrowseController uses either the author or subject label to get the Library of Congress URI for that author or subject. When the browse template gets rendered, the last portion of that URI, which is the local name, is stored as the value in a hidden field. The javascript uses that local name to do an ajax call to Wikidata. This call involves a SPARQL query to get an image and brief description. In the case of authors, the SPARQL query also attempts to get some additional metadata about the author. 
+Example: [A midsummer night's dream](https://catalog.library.cornell.edu/catalog/7205562)
 
-With authors, if there's no image or metadata to display, the page will display the display the catalog metadata. If there is an image or metadata, then the javascript makes a second Ajax call to DBpedia looking to get a description. The page will display this information along with the catalog metadata. The process for subjects is almost the same; however, if there's no Wikidata information to display, that second Ajax call is still made to get the DBpedia description.
-
-The Library Holdings section on the page is built within the BrowseController. In some cases the page will display a "browse by callnumber" link. This is handled by the retrieve_lcsh.js file. That javascript checks to see if there is a Library of Congress classification for the author or subject. If there is, the link gets rendered.
+Additional js allows users to differentiate data sourced from Wikidata vs the catalog Solr index by toggling text background color.
 
 ## Data Exclusions
 
-This is code that checks the excludeEntities.yml file to see if external data should be excluded for an author or subject. It can work at a macro level, meaning no external data at all is retreived for a given author or subject; or it can work at a micro level -- do not include a specific property for a given author or subject. The yml file contains detailed comments on how the file needs to be structured.
+Individual author or subject headings can be added to a linked data exclusion list so that data is not fetched from Wikidata or DBpedia for that heading.
 
-### New Components
-```
-app/assets/javascripts/author_browse.js
-app/assets/javascripts/subject_browse.js
-app/controllers/handle_external_data_controller.rb
-app/helpers/external_data_helper.rb
-app/views/browse/_author_info.html.erb
-app/views/browse/_subject_info.html.erb
-public/excludeEntities.yml
-```
-### Process Flow
+Exclusions can work at a macro level, meaning no external data at all is retrieved for a given author or subject; or it can work at a micro level, i.e. do not include a specific property for a given author or subject. The public/excludeEntities.yml file contains detailed comments on how the file needs to be structured.
 
-The data exclusion code is invoked when the author and subject info pages get rendered. If there are exclusions, this information is rendered on the page in a hidden field. The same javascript that makes the Wikidata and DBpedia calls will check the contents of this field. If no external data should be retrieved, than only the catalog metadata gets displayed. If a specific property or properties are excluded, the javascript prevents these properties from being rendered.
+An additional route was also created to view linked data exclusions for any author or subject heading. Example: https://catalog.library.cornell.edu/check_permissions?key=Dickens,%20Charles,%201812-1870.
 
-## Other Changes
+This linked data exclusion functionality is not yet available for author-title headings.
 
-Routes were added for the knowledge panel and data exclusion feature.
+## Code
 
-### Components
+The bulk of the linked data browse code is found:
 
-config/routes.rb (updated)
+* JS:
+   * app/assets/javascripts/linked_data/
+   * app/assets/javascripts/retrieve_lcsh.js
+* Controller:
+   * app/controllers/browse_controller.rb
+* Views:
+   * app/views/browse/_author_info.html.erb
+   * app/views/browse/_author_title_info.html.erb
+   * app/views/browse/_subject_info.html.erb
+
+Entity exclusion code:
+
+   * public/excludeEntities.yml
+   * app/controllers/handle_external_data_controller.rb
+   * app/helpers/external_data_helper.rb
+   * app/views/browse/_author_info.html.erb
+   * app/views/browse/_subject_info.html.erb
