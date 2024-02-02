@@ -1,6 +1,6 @@
 # LD4P-related Browse Changes
 
-Author, Author-Title, and Subject browse pages may display supplemental data sourced from [LOC, [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) and [DBpedia](https://www.dbpedia.org/).
+Author, Author-Title, and Subject browse pages may display supplemental data sourced from the [LOC Linked Data Service](https://id.loc.gov/), [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) and [DBpedia](https://www.dbpedia.org/).
 
 Examples:
 * Author: [Dickens, Charles, 1812-1870.](https://catalog.library.cornell.edu/browse/info?authq=Dickens%2C+Charles%2C+1812-1870.&browse_type=Author&headingtype=Personal%20Name)
