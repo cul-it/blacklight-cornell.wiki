@@ -1,0 +1,11 @@
+1. <a href="#updating_gemfile">Updating Gemfile</a>
+
+<a name="updating_gemfile" />
+
+## Updating Gemfile
+
+bundle install is part of the build process and any updates to Gemfile will only be reflected to Gemfile.lock inside the container - the local Gemfile.lock will be left alone.\
+As we need to keep this file up to date in the code repository, we need to sync it to the version inside the container if there were any updates to Gemfile.
+Run this script to copy the Gemfile.lock of the container image back to the host.
+
+    docker run -v $PWD:/opt/mount --rm --entrypoint cp container-discovery:latest /blacklight-cornell/Gemfile.lock /opt/mount/blacklight-cornell/Gemfile.lock
