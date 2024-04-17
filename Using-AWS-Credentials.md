@@ -11,4 +11,4 @@ It is sometimes a good idea to run the container in this mode to fully emulate t
     ./run.sh -a PATH_TO_AWS_CREDENTIALS_FILE
 
 Certain functionalty can only be tested with the AWS credentials.\
-One such example is the [YAML Alerts](https://github.com/cul-it/container-discovery/wiki/UI-Development#yaml_alerts) - it fetches alert file from S3 bucket and to test this locally, you have to run it in this mode.
+One such example is the [YAML Alerts](https://github.com/cul-it/blacklight-cornell/wiki/UI-Development#yaml_alerts) - it fetches alert file from S3 bucket and to test this locally, you have to run it in this mode.

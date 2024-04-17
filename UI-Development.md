@@ -14,7 +14,7 @@ Above commmand will mount the blacklight-cornell directory to the container and 
 
 <a name="yaml_alerts" />
 
-## Managing YAML alerts yaml file
+## Managing YAML alerts
 
 The YAML alerts feature works by putting a yaml file in blacklight-cornell directory.\
 It does not work in containerized environment, however, as we don't allow direct shell access to running containers.\

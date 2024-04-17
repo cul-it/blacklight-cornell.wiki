@@ -4,6 +4,9 @@ This documentation assumes that you are following the steps from the top contain
 2. <a href="#managing_rails_env_file">Managing Rails env file</a>
 
 <a name="required_fields" />
+
+## Required fields
+
 To run this container application, following fields must be set in the rails env file.
 
     COOKIE_STORE=/tmp/cookies/holding_cookies.dat
