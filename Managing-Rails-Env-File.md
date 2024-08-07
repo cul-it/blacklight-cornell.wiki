@@ -35,9 +35,7 @@ To update environment variables in production, you will need to deploy an update
 
     `./deploy_rails_env.sh -r NEW_RAILS_ENV_FILE`
 
-1. Redeploy the container image
-   1. If the code was updated to correspond with updated env vars: redeploy the app as normal via Jenkins.
-   1. If the code was *not* updated: contact the library systems group to redeploy.
+1. Redeploy the container image via Jenkins
 
 <a name="env_resolution" />
 
