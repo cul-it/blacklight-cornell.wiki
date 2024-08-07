@@ -51,7 +51,7 @@ The script keeps a special rails env file in the S3 bucket - s3://container-disc
 
 The script will copy the rails file as s3://container-discovery/container_env_**GIT_COMMIT_HASH_VALUE** and another copy as s3://container-discovery/container_env_latest.
 
-Behind the scene, the Jenkins job also manages the rails env files.
+Behind the scene, the Jenkins job also manages the rails env files.\
 The Jenkins job downloads s3://container-discovery/container_env_latest for running the tests.\
 After it successfully tests and builds the container image, it will run the deploy script with the downloaded latest env file.\
 That is why the devs must deploy the rails env before pushing the changes if there are any updates to the env file.
