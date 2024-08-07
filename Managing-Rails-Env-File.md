@@ -27,7 +27,7 @@ It is recommended to keep all rails env file in rails_env directory as all files
 
 ## Managing rails env file
 
-To update environment variables in production, you will need to deploy an updated env file to s3 using the existing [deploy_rails_env](deploy_rails_env.sh) script.
+To update environment variables in production, you will need to deploy an updated env file to s3 using the existing [deploy_rails_env](./deploy_rails_env.sh) script.
 
 1. Download the existing env file from s3://container-discovery/container_env_latest
 1. Update the env file locally
