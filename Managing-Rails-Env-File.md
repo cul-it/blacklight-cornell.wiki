@@ -31,9 +31,11 @@ For prod environment, the container fetches rails env file from S3 bucket.\
 This project contains a script to manage the rails env file in the S3 bucket.\
 AWS CLI is required to run it.\
 **You only need to call this script if there is any update to rails env file BEFORE pushing the updates to github**.\
-After deploying a new rails env file, after the Jenkins job finishes, the container image must be redployed whether there was any code changes or not.
 
     ./deploy_rails_env.sh -r NEW_RAILS_ENV_FILE
+
+After deploying a new rails env file, after the Jenkins job finishes, the container image must be redployed whether there was any code changes or not.\
+If there were no code updates, please contact the library systems group to redeploy the container image after deploying the new rails env file.
 
 <a name="env_resolution" />
 
