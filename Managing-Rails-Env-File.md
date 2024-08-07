@@ -18,7 +18,7 @@ To run this container application, following fields must be set in the rails env
     MYSQL_USERNAME=MYSQL_USERNAME
     SOLR_URL=SOLR_URL
 
-The MySQL credentials can be found in the LastPass shared folder `Sahred-Discovery and Access-Library Systems` -> `container-discovery POC admin`.\
+The MySQL credentials can be found in the LastPass shared folder `Shared-Discovery and Access-Library Systems` -> `container-discovery POC admin`.\
 If you don't have access to the shared folder, please contact the library systems team.\
 Because the container application uses remote MySQL, MYSQL_SOCKET field must not be set in your rails env file.\
 It is recommended to keep all rails env file in rails_env directory as all files except test_env.example will be ignored by git.
@@ -27,15 +27,17 @@ It is recommended to keep all rails env file in rails_env directory as all files
 
 ## Managing rails env file
 
-For prod environment, the container fetches rails env file from S3 bucket.\
-This project contains a script to manage the rails env file in the S3 bucket.\
-AWS CLI is required to run it.\
-**You only need to call this script if there is any update to rails env file BEFORE pushing the updates to github**.\
+To update environment variables in production, you will need to deploy an updated env file to s3 using the existing [deploy_rails_env](deploy_rails_env.sh) script.
 
-    ./deploy_rails_env.sh -r NEW_RAILS_ENV_FILE
+1. Download the existing env file from s3://container-discovery/container_env_latest
+1. Update the env file locally
+1. Deploy the updated env file to s3:
 
-After deploying a new rails env file, after the Jenkins job finishes, the container image must be redployed whether there was any code changes or not.\
-If there were no code updates, please contact the library systems group to redeploy the container image after deploying the new rails env file.
+    `./deploy_rails_env.sh -r NEW_RAILS_ENV_FILE`
+
+1. Redeploy the container image
+   1. If the code was updated to correspond with updated env vars: redeploy the app as normal via Jenkins.
+   1. If the code was *not* updated: contact the library systems group to redeploy.
 
 <a name="env_resolution" />
 
