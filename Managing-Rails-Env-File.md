@@ -2,6 +2,7 @@ This documentation assumes that you are following the steps from the top contain
 
 1. <a href="#required_fields">Required fields for the Rails env file</a>
 2. <a href="#managing_rails_env_file">Managing Rails env file</a>
+3. <a href="#env_resolution">How the rails env file resolution works</a>
 
 <a name="required_fields" />
 
@@ -26,28 +27,38 @@ It is recommended to keep all rails env file in rails_env directory as all files
 
 ## Managing rails env file
 
+For prod environment, the container fetches rails env file from S3 bucket.\
+This project contains a script to manage the rails env file in the S3 bucket.\
+AWS CLI is required to run it.\
+**You only need to call this script if there is any update to rails env file BEFORE pushing the updates to github**.\
+After deploying a new rails env file, after the Jenkins job finishes, the container image must be redployed whether there was any code changes or not.
+
+    ./deploy_rails_env.sh -r NEW_RAILS_ENV_FILE
+
+<a name="env_resolution" />
+
+## How the rails env file resolution works
 The container runs differently in the cloud than how it runs locally.\
 The container image needs to be registered in ECR and ECS will select the container image with "latest" tag to run.\
 The Jenkins job for this project will create new container image and push to ECR when all the tests run successfully.
 
-As a part of the Docker image build, each container image is assigned current git commit hash value and it uses this value to identify which rails env file it will use.\
+As a part of the Docker image build, each container image is assigned current git commit hash value and uses this value to identify which rails env file it will use.\
 When the container image runs in ECS, it fetches the rails env file from S3 bucket matching the commit hash value - s3://container-discovery/container_env_**GIT_COMMIT_HASH_VALUE**.
 That means to run a container image in ECS, the matching rails env file must be present in the S3 bucket.
-
-This project contains a script to manage the rails env file in the S3 bucket.\
-AWS CLI is required to run it.\
 The script keeps a special rails env file in the S3 bucket - s3://container-discovery/container_env_latest.
 
     ./deploy_rails_env.sh -r NEW_RAILS_ENV_FILE
 
-If the new commit requires changes to rails env file, you need to supply the new rails file with -r flag.\
-**The local rails env file name does not matter.**\
 The script will copy the rails file as s3://container-discovery/container_env_**GIT_COMMIT_HASH_VALUE** and another copy as s3://container-discovery/container_env_latest.
+
+Behind the scene, the Jenkins job also manages the rails env files.
+The Jenkins job downloads s3://container-discovery/container_env_latest for running the tests.\
+After it successfully tests and builds the container image, it will run the deploy script with the downloaded latest env file.\
+That is why the devs must deploy the rails env before pushing the changes if there are any updates to the env file.
 
     ./deploy_rails_env.sh
 
-If the new commit doesn't need any changes to the existing rails env file, you invoke without any arguments.\
-It will copy the s3://container-discovery/container_env_latest to s3://container-discovery/container_env_**GIT_COMMIT_HASH_VALUE**.
+If you invoke the script without any arguments, it will copy the s3://container-discovery/container_env_latest to s3://container-discovery/container_env_**GIT_COMMIT_HASH_VALUE**.
 
     ./deploy_rails_env.sh -b PREVIOUS_COMMIT_HASH
 
