@@ -29,6 +29,10 @@ It is recommended to keep all rails env file in rails_env directory as all files
 
 To update environment variables in production, you will need to deploy an updated env file to s3 using the existing [deploy_rails_env.sh](../blob/main/deploy_rails_env.sh) script. Running the script requires AWS CLI.
 
+For information on how to obtain AWS CLI credentials to access the S3 bucket, read this documentation:
+[AWS CLI Credential Instructions](https://confluence.cornell.edu/display/CLOUD/Access+Keys+for+AWS+CLI+Using+Cornell+Two-Step+Login+-+Shibboleth)
+
+
 1. Download the existing env file from s3://container-discovery/container_env_latest
 1. Update the env file locally
 1. Deploy the updated env file to s3:
