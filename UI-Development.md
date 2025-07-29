@@ -24,7 +24,7 @@ If it finds the file, it will download it to `blacklight-cornell/alerts.yml`.\
 If it doesn't find the file and a local alerts.yml file exists, it will delete it
 The [ENV] matches the value of the RAILS_ENV environment variable.
 
-To manage the yaml file, simply upload or delete the alerts yaml file in S3 bucket.
+To manage the yaml file, simply upload or delete the alerts yaml file in the S3 bucket.
 
     aws s3 cp YAML_ALERTS_FILE_TO_DISPLAY s3://container-discovery/alerts/alerts_production.yml
     aws s3 rm s3://container-discovery/alerts/alerts_production.yml
