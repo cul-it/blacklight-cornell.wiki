@@ -6,8 +6,9 @@
 ## UI Development
 
 It is possible to run container in development mode which would allow one to make updates to UI elements from IDE of your choice and have it reflected immeditately.\
-Stop any running container instance and start it with -d flag.
+It is recommended to build the image in development mode with -r flag so that the development gems are also installed.
 
+    ./build.sh -dr RAILS_ENV_FILE
     ./run.sh -dr RAILS_ENV_FILE
 
 Above commmand will mount the blacklight-cornell directory to the container and start rails from that instead of the contents from the container.
