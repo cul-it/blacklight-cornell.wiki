@@ -8,9 +8,8 @@
 The blacklight-cornell container image uses official Ruby Docker image based on the Debian OS.\
 Debian is a free operating system. - https://www.debian.org/ \
 They release a new version of the OS roughly `every 3 years`.\
-Currently, this project uses release version 12 (Bookworm).\
-**The end of life for Bookworm is 2026/06/10.**\
-It would be ideal to start working on migrating to version 13 in 2025 - Debian 13 trixie released on August 9th, 2025.
+Currently, this project uses release version 13 (Trixie).\
+**The end of life for Trixie is 2028-08-09.**
 
 <a href="ruby_life_cycle" />
 
