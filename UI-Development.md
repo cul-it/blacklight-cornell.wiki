@@ -32,3 +32,27 @@ To manage the yaml file, simply upload or delete the alerts yaml file in the S3 
     aws s3 cp YAML_ALERTS_FILE_TO_DISPLAY s3://container-discovery/alerts/alerts_production.yml
     aws s3 rm s3://container-discovery/alerts/alerts_production.yml
 
+## Debugging
+
+When debugging the rails application in development, both [rails's default debugging options](https://guides.rubyonrails.org/debugging_rails_applications.html) and the [byebug](https://github.com/deivid-rodriguez/byebug) gem are available for pausing the running application at configured breakpoints. To connect to a paused application for debugging, you will need to connect to the container with:
+
+    docker attach blacklight-cornell-webapp-1
+
+## Colorful Log Methods
+* To enable the ConsoleColors module and to use it's methods, set `CONSOLE_COLORS_ENABLED=true` in `dev.env`
+  module located at: `blacklight-cornell/lib/console_colors.rb`
+* [ConsoleColors documentation with examples](https://confluence.cornell.edu/display/~jpd294/ConsoleColors+Module+Documentation)
+
+#### Methods:
+* #debug
+    * Render colorful, easy to read variable data in log.
+* #print_colored_line
+    * Prints line separator in log.
+* #print_header
+    * Print a main header message.
+* #print_colored_message
+    * Print colorful text.
+* #print_colored_announcement
+    * Print colorful text with line separators.
+* #print_row
+    * Used to print data in a table format.
