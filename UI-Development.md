@@ -1,5 +1,7 @@
 1. <a href="#ui_develop">UI Development</a>
 2. <a href="#yaml_alerts">Yaml Alerts<a/>
+3. <a href="#debugging">Debugging<a/>
+4. <a href="#color_log">Colorful Log Methods<a/>
 
 <a name="ui_develop" />
 
@@ -32,11 +34,15 @@ To manage the yaml file, simply upload or delete the alerts yaml file in the S3 
     aws s3 cp YAML_ALERTS_FILE_TO_DISPLAY s3://container-discovery/alerts/alerts_production.yml
     aws s3 rm s3://container-discovery/alerts/alerts_production.yml
 
+<a name="debugging" />
+
 ## Debugging
 
 When debugging the rails application in development, both [rails's default debugging options](https://guides.rubyonrails.org/debugging_rails_applications.html) and the [byebug](https://github.com/deivid-rodriguez/byebug) gem are available for pausing the running application at configured breakpoints. To connect to a paused application for debugging, you will need to connect to the container with:
 
     docker attach blacklight-cornell-webapp-1
+
+<a name="color_log" />
 
 ## Colorful Log Methods
 * To enable the ConsoleColors module and to use it's methods, set `CONSOLE_COLORS_ENABLED=true` in `dev.env`
