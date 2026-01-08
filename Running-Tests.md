@@ -1,7 +1,8 @@
 1. <a href="#tests">Running tests via Docker</a>
-2. <a href="#rspec">Running RSPEC tests</a>
-3. <a href="#inside_container">Running tests inside running Docker container</a>
-4. <a href="#trouble_shooting">Trouble shooting</a>
+2. <a href="#parallel">Parallel testing</a>
+3. <a href="#rspec">Running RSPEC tests</a>
+4. <a href="#inside_container">Running tests inside running Docker container</a>
+5. <a href="#trouble_shooting">Trouble shooting</a>
 
 <a name="tests" />
 
@@ -15,6 +16,18 @@ Without the f flag, it will run all of the tests.
     ./build_test.sh
     ./run_test.sh -r RAILS_ENV_FILE
     ./run_test.sh -r RAILS_ENV_FILE -f features/assumption/assume.feature
+
+<a name="parallel" />
+
+## Parallel testing
+
+Cucumber tests can be configured to run in parallel to speed up the test suite.
+
+To run tests in parallel:
+
+* Update constant `NUM_PROCESSES=1` in  `jenkins/cucumber-features.sh` to the number of processes you want to run in parallel.
+* Currently, Jenkins has a maximum of 4 processes.
+* Set to `NUM_PROCESSES=$(nproc --all)` to use all available processors.
 
 <a name="rspec" />
 
